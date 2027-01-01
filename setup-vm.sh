@@ -75,4 +75,4 @@ if [[ ! -e $APP/.env ]]; then
 fi
 
 systemctl enable --now docker
-echo "Done: this VM is ready for $MODE. Next: copy the secret and data, then deploy (see README.md)."
+echo "Done: this VM is ready for $MODE. Next: copy the secret and data, then deploy."

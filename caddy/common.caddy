@@ -8,8 +8,8 @@
 	log
 }
 
-# Tells browsers to refuse plain HTTP for 6 months, which can't be taken back quickly. Only for the
-# domains whose old server already sent it: wir.by and api-prod.wir.by didn't.
+# Tells browsers to refuse plain HTTP for 6 months, which can't be taken back quickly. Not on
+# wir.by and api-prod.wir.by for now.
 (hsts) {
 	header Strict-Transport-Security "max-age=15768000; includeSubDomains"
 }

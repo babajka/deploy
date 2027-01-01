@@ -24,7 +24,7 @@ tinder.wir.by, www.tinder.wir.by {
 	redir https://wir.by/game/tinder permanent
 }
 
-# Map of Legends: a static build of babajka-legends-map. It used to live on the staging server.
+# Map of Legends: a static build of babajka-legends-map.
 map.wir.by {
 	import hsts
 	import common
