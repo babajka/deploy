@@ -65,7 +65,8 @@ Do staging completely first and leave it running for a few days. Then repeat for
 ### 1. Before
 
 - [ ] Compare the live nginx config with `caddy/` (these routes come from a 2020 copy):
-      `sudo nginx -T` on the old server.
+      `sudo nginx -T` on the old server. Staging was compared on 2027-01-01
+      and hadn't changed since.
 - [ ] List cron jobs on the old server: `crontab -l` and `sudo crontab -l`.
 - [ ] List DNS records, including `AAAA` (IPv6) and the `www.`, `api6.` and `dev6.` names.
 - [ ] Lower the DNS TTL to 5 minutes, at least a day ahead.
@@ -146,3 +147,4 @@ location /.well-known/acme-challenge/ {
   admins' article responses, which the current frontend doesn't show. The last numbers stay in the
   `contentanalytics` collection.
 - `api6.wir.by` and `dev6.wir.by` are dropped: the normal names can work over IPv6 too.
+- `www.api.wir.by` is dropped: nothing in our code uses it.
