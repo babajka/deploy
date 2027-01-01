@@ -1,0 +1,30 @@
+name: check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: shell scripts
+        run: shellcheck setup-vm.sh deploy.sh
+
+      - name: compose file
+        env:
+          { WIR_UID: 1, WIR_GID: 1, BACKEND_IMAGE: b, BACKEND_TAG: t, FRONTEND_IMAGE: f, FRONTEND_TAG: t }
+        run: docker compose config --quiet
+
+      - name: Caddy config
+        run: |
+          for mode in staging production; do
+            docker run --rm -v "$PWD/caddy:/etc/caddy:ro" -e CADDY_GLOBAL_OPTIONS=local_certs \
+              caddy:2-alpine caddy validate --adapter caddyfile --config "/etc/caddy/Caddyfile.$mode"
+          done
