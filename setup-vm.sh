@@ -90,7 +90,7 @@ cat <<TEXT
 Done: this VM is ready for $MODE.
 
 Next, run these on your own computer. They copy straight from the old server ($OLD) to this
-one, so nothing is saved on your computer. Do this before the domain points to this VM.
+one, so nothing is saved on your computer. Do this before the domain points to this VM. The whole process is in MOVING.md.
 
 1. The secret config:
    ssh $OLD 'cat secret-$MODE.json' | ssh $NEW 'umask 077; cat > $APP/secrets/secret.json'

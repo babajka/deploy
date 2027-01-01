@@ -16,6 +16,7 @@ the backend. App images are built by CI in each app's repo.
 | `caddy/`       | Domains and routes                                         |
 | `deploy.sh`    | Switches an app to an image tag; reverts if it's unhealthy |
 | `env.example`  | Template for `.env` (no secrets)                           |
+| `MOVING.md`    | Checklist for moving to a new server                       |
 
 ## Deploy or roll back
 
@@ -38,4 +39,20 @@ data and secrets), then:
 
 ```bash
 docker compose up -d && docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+```
+
+## Logs
+
+On the server, in `/srv/wir`:
+
+```bash
+docker compose logs --tail 100 -f backend
+```
+
+## Updates
+
+Ubuntu and Docker update themselves. Update Caddy about once a month, in `/srv/wir`:
+
+```bash
+docker compose pull caddy && docker compose up -d caddy
 ```
