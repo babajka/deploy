@@ -5,10 +5,12 @@
 import common.caddy
 
 dev.wir.by {
+	import hsts
 	import website dev
 }
 
 api.wir.by {
+	import hsts
 	import api
 }
 

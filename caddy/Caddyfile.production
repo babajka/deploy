@@ -20,8 +20,13 @@ diary.wir.by, www.diary.wir.by {
 	redir https://wir.by/diary permanent
 }
 
+tinder.wir.by, www.tinder.wir.by {
+	redir https://wir.by/game/tinder permanent
+}
+
 # Map of Legends: a static build of babajka-legends-map. It used to live on the staging server.
 map.wir.by {
+	import hsts
 	import common
 
 	# Google site verification, same file as on the main site.

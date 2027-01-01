@@ -64,9 +64,8 @@ Do staging completely first and leave it running for a few days. Then repeat for
 
 ### 1. Before
 
-- [ ] Compare the live nginx config with `caddy/` (these routes come from a 2020 copy):
-      `sudo nginx -T` on the old server. Staging was compared on 2027-01-01
-      and hadn't changed since.
+- [x] Compare the live nginx config (`sudo nginx -T`) with `caddy/`: done for both servers on
+      2027-01-01. Repeat if someone changes nginx before the move.
 - [ ] List cron jobs on the old server: `crontab -l` and `sudo crontab -l`.
 - [ ] List DNS records, including `AAAA` (IPv6) and the `www.`, `api6.` and `dev6.` names.
 - [ ] Lower the DNS TTL to 5 minutes, at least a day ahead.
@@ -142,9 +141,9 @@ location /.well-known/acme-challenge/ {
 
 - `www.` addresses redirect to the plain domain instead of serving a second copy of the site.
 - `map.wir.by` moves from staging to production, because it's a public site.
-- `diary.wir.by` redirects every path to `wir.by/diary`, not just `/`.
+- `diary.wir.by` and `tinder.wir.by` redirect every path to their page, not just `/`.
 - The `babajka-analytics` cron jobs are not moved. They copied Yandex page views into MongoDB for
   admins' article responses, which the current frontend doesn't show. The last numbers stay in the
   `contentanalytics` collection.
 - `api6.wir.by` and `dev6.wir.by` are dropped: the normal names can work over IPv6 too.
-- `www.api.wir.by` is dropped: nothing in our code uses it.
+- `www.api.wir.by` and `www.api-prod.wir.by` are dropped: nothing in our code uses them.
