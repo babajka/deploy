@@ -77,4 +77,49 @@ if [[ ! -e $APP/.env ]]; then
 fi
 
 systemctl enable --now docker
-echo "Done: this VM is ready for $MODE. Next: copy the secret and data, then deploy."
+
+if [[ $MODE == staging ]]; then
+  OLD=wir-dev@dev.wir.by
+else
+  OLD=wir-prod@wir.by
+fi
+NEW=wir@$(hostname -I | awk '{print $1}')
+
+cat <<TEXT
+
+Done: this VM is ready for $MODE.
+
+Next, run these on your own computer. They copy straight from the old server ($OLD) to this
+one, so nothing is saved on your computer. Do this before the domain points to this VM.
+
+1. The secret config:
+   ssh $OLD 'cat secret-$MODE.json' | ssh $NEW 'umask 077; cat > $APP/secrets/secret.json'
+
+2. RSS feeds and audio:
+   ssh $OLD 'tar -C static -cz .' | ssh $NEW 'tar -C $APP/data/static -xz'
+TEXT
+
+if [[ $MODE == production ]]; then
+  cat <<TEXT
+
+3. The sitemap, and the Map of Legends with its Google verification file. Those two are on the old
+   staging server: use its IP, because dev.wir.by already points to the new one:
+   ssh $OLD 'cat sitemap.xml' | ssh $NEW 'cat > $APP/data/site/sitemap.xml'
+   ssh wir-dev@OLD_STAGING_IP 'cat google7196c1d1346286af.html' | ssh $NEW 'cat > $APP/data/site/google7196c1d1346286af.html'
+   ssh wir-dev@OLD_STAGING_IP 'tar -C babajka-legends-map/build -cz .' | ssh $NEW 'tar -C $APP/data/map -xz'
+TEXT
+else
+  cat <<TEXT
+
+3. The Google verification file:
+   ssh $OLD 'cat google7196c1d1346286af.html' | ssh $NEW 'cat > $APP/data/site/google7196c1d1346286af.html'
+TEXT
+fi
+
+cat <<TEXT
+
+4. Start everything. COMMIT_SHA is the full ID of a commit on master in each app's repo:
+   ssh $NEW $APP/deploy.sh backend COMMIT_SHA
+   ssh $NEW $APP/deploy.sh frontend COMMIT_SHA-$MODE
+   ssh $NEW 'cd $APP && docker compose up -d'
+TEXT
