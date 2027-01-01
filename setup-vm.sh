@@ -40,6 +40,8 @@ echo '== User "wir"'
 # Being in the docker group is as powerful as root: protect this user's SSH keys accordingly.
 id wir &>/dev/null || useradd --create-home --shell /bin/bash wir
 usermod -aG docker wir
+# Same public keys as root, i.e. the ones picked when the VM was created. Later runs don't touch them:
+# give other people access by adding their public key to /home/wir/.ssh/authorized_keys.
 if [[ -s /root/.ssh/authorized_keys && ! -e /home/wir/.ssh/authorized_keys ]]; then
   install -d -m 700 -o wir -g wir /home/wir/.ssh
   install -m 600 -o wir -g wir /root/.ssh/authorized_keys /home/wir/.ssh/authorized_keys
